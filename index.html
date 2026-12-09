@@ -134,25 +134,46 @@
     &copy; 2026 Navi-Craft Realms — Créé par Énolam3D
   </footer>
 
-  <!-- Script de lecture en direct via Firebase -->
-  <script type="module">
-    import { initializeApp } from "https://gstatic.com";
-    import { getDatabase, ref, onValue } from "https://gstatic.com";
+  <!-- Compteur en direct sans inscription -->
+  <script>
+    const CANAL = "navicraft_realms_lafamiliasavoia_live";
+    const actifs = new Map();
 
-    // REMPLACEZ L'URL CI-DESSOUS PAR CELLE DE VOTRE BASE FIREBASE
-    const firebaseConfig = {
-      databaseURL: "https://firebasedatabase.app"
+    function majAffichage() {
+      const maintenant = Date.now();
+      for (const [id, temps] of actifs.entries()) {
+        if (maintenant - temps > 45000) actifs.delete(id);
+      }
+      document.getElementById("compteur-joueurs").textContent = actifs.size;
+    }
+
+    // Récupère les joueurs présents sur les 45 dernières secondes
+    fetch(`https://ntfy.sh{CANAL}/json?poll=1&since=45s`)
+      .then(r => r.text())
+      .then(txt => {
+        txt.trim().split("\n").forEach(ligne => {
+          if (!ligne) return;
+          try {
+            const msg = JSON.parse(ligne);
+            if (msg.message) actifs.set(msg.message, msg.time * 1000);
+          } catch (e) {}
+        });
+        majAffichage();
+      });
+
+    // Écoute les nouveaux joueurs en direct
+    const flux = new EventSource(`https://ntfy.sh{CANAL}/sse`);
+    flux.onmessage = (e) => {
+      try {
+        const msg = JSON.parse(e.data);
+        if (msg.message) {
+          actifs.set(msg.message, Date.now());
+          majAffichage();
+        }
+      } catch (err) {}
     };
 
-    const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app);
-    const joueursRef = ref(db, "joueurs_en_ligne");
-
-    onValue(joueursRef, (snapshot) => {
-      const data = snapshot.val();
-      const nombre = data ? Object.keys(data).length : 0;
-      document.getElementById("compteur-joueurs").textContent = nombre;
-    });
+    setInterval(majAffichage, 5000);
   </script>
 
 </body>
