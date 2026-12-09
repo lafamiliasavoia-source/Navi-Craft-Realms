@@ -1,1 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr" style="width:100%;height:100%;background-color:black;">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0" />
+		
+		<!-- Titre et description affichés sur Google et dans l'onglet -->
+		<title>Navi-Craft - Jouer en ligne</title>
+		<meta name="description" content="Rejoignez Navi-Craft et jouez directement depuis votre navigateur." />
+		<meta name="keywords" content="navi-craft, navi craft, jeu en ligne, minecraft, 1.8" />
+		
+		<!-- Remplacez VOTRE_CODE_GOOGLE_ICI par le code donné par Google Search Console -->
+		<meta name="google-site-verification" content="-n8jQK1PD4qKOMCECmhDNAcjTXQrep_KNI1CaKeRJUo" />
+
+		<!-- Nom officiel du site pour Google -->
+		<script type="application/ld+json">
+		{
+			"@context" : "https://schema.org",
+			"@type" : "WebSite",
+			"name" : "Navi-Craft",
+			"url" : "https://github.io"
+		}
+		</script>
+
+		<!-- Informations de partage (Discord, réseaux sociaux, Google) -->
+		<meta property="og:locale" content="fr_FR" />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Navi-Craft" />
+		<meta property="og:title" content="Navi-Craft - Jouer en ligne" />
+		<meta property="og:description" content="Rejoignez Navi-Craft et jouez directement depuis votre navigateur." />
+		<meta property="og:image" content="favicon.png" />
+		
+		<link type="image/png" rel="shortcut icon" href="favicon.png" />
+		<script type="text/javascript" src="bootstrap.js"></script>
+		<script type="text/javascript">
+			"use strict";
+			window.addEventListener("load", function() {
+				if(window.location.href.indexOf("file:") === 0) {
+					alert("Veuillez lancer Navi-Craft depuis un serveur HTTP et non directement en fichier local.");
+				}else {
+					
+					// %%%%%%%%% Configuration de lancement %%%%%%%%%%%%
+					
+					var relayId = Math.floor(Math.random() * 3);
+					window.eaglercraftXOpts = {
+						demoMode: false,
+						container: "game_frame",
+						assetsURI: "assets.epw",
+						worldsDB: "worlds",
+						servers: [
+							/* exemple : { addr: "wss://votre-serveur.fr/", name: "Serveur Navi-Craft" } */
+						],
+						relays: [
+							{ addr: "wss://relay.deev.is/", comment: "Navi-Craft Relay #1", primary: relayId == 0 },
+							{ addr: "wss://relay.lax1dude.net/", comment: "Navi-Craft Relay #2", primary: relayId == 1 },
+							{ addr: "wss://relay.shhnowisnottheti.me/", comment: "Navi-Craft Relay #3", primary: relayId == 2 }
+						]
+					};
+					
+					// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+					
+					var q = window.location.search;
+					if((typeof q === "string") && q[0] === "?" && (typeof window.URLSearchParams !== "undefined")) {
+						q = new window.URLSearchParams(q);
+						var s = q.get("server");
+						if(s) window.eaglercraftXOpts.joinServer = s;
+					}
+					
+					main();
+					
+				}
+			});
+		</script>
+	</head>
+	<body style="margin:0px;width:100%;height:100%;overflow:hidden;background-color:black;" id="game_frame"></body>
+</html>
 
