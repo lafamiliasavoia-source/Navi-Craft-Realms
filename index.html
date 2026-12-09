@@ -1,76 +1,107 @@
 <!DOCTYPE html>
-<html lang="fr" style="width:100%;height:100%;background-color:black;">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0" />
-		
-		<!-- Titre et description affichés sur Google et dans l'onglet -->
-		<title>Navi-Craft - Jouer en ligne</title>
-		<meta name="description" content="Rejoignez Navi-Craft et jouez directement depuis votre navigateur." />
-		<meta name="keywords" content="navi-craft, navi craft, jeu en ligne, minecraft, 1.8" />
-		
-		<!-- Remplacez VOTRE_CODE_GOOGLE_ICI par le code donné par Google Search Console -->
-		<meta name="google-site-verification" content="-n8jQK1PD4qKOMCECmhDNAcjTXQrep_KNI1CaKeRJUo" />
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Navi-Craft - Jouer en ligne</title>
+  <meta name="description" content="Rejoignez Navi-Craft Realms et jouez directement depuis votre navigateur." />
+  <link type="image/png" rel="shortcut icon" href="favicon.png" />
 
-		<!-- Nom officiel du site pour Google -->
-		<script type="application/ld+json">
-		{
-			"@context" : "https://schema.org",
-			"@type" : "WebSite",
-			"name" : "Navi-Craft",
-			"url" : "https://github.io"
-		}
-		</script>
+  <script type="application/ld+json">
+  {
+    "@context" : "https://schema.org",
+    "@type" : "WebSite",
+    "name" : "Navi-Craft",
+    "url" : "https://github.io"
+  }
+  </script>
 
-		<!-- Informations de partage (Discord, réseaux sociaux, Google) -->
-		<meta property="og:locale" content="fr_FR" />
-		<meta property="og:type" content="website" />
-		<meta property="og:site_name" content="Navi-Craft" />
-		<meta property="og:title" content="Navi-Craft - Jouer en ligne" />
-		<meta property="og:description" content="Rejoignez Navi-Craft et jouez directement depuis votre navigateur." />
-		<meta property="og:image" content="favicon.png" />
-		
-		<link type="image/png" rel="shortcut icon" href="favicon.png" />
-		<script type="text/javascript" src="bootstrap.js"></script>
-		<script type="text/javascript">
-			"use strict";
-			window.addEventListener("load", function() {
-				if(window.location.href.indexOf("file:") === 0) {
-					alert("Veuillez lancer Navi-Craft depuis un serveur HTTP et non directement en fichier local.");
-				}else {
-					
-					// %%%%%%%%% Configuration de lancement %%%%%%%%%%%%
-					
-					var relayId = Math.floor(Math.random() * 3);
-					window.eaglercraftXOpts = {
-						demoMode: false,
-						container: "game_frame",
-						assetsURI: "assets.epw",
-						worldsDB: "worlds",
-						servers: [
-							/* exemple : { addr: "wss://votre-serveur.fr/", name: "Serveur Navi-Craft" } */
-						],
-						relays: [
-							{ addr: "wss://relay.deev.is/", comment: "Navi-Craft Relay #1", primary: relayId == 0 },
-							{ addr: "wss://relay.lax1dude.net/", comment: "Navi-Craft Relay #2", primary: relayId == 1 },
-							{ addr: "wss://relay.shhnowisnottheti.me/", comment: "Navi-Craft Relay #3", primary: relayId == 2 }
-						]
-					};
-					
-					// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-					
-					var q = window.location.search;
-					if((typeof q === "string") && q[0] === "?" && (typeof window.URLSearchParams !== "undefined")) {
-						q = new window.URLSearchParams(q);
-						var s = q.get("server");
-						if(s) window.eaglercraftXOpts.joinServer = s;
-					}
-					
-					main();
-					
-				}
-			});
-		</script>
-	</head>
-	<body style="margin:0px;width:100%;height:100%;overflow:hidden;background-color:black;" id="game_frame"></body>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body {
+      background: radial-gradient(circle at center, #1e242b 0%, #0d1014 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      padding: 20px;
+    }
+    nav {
+      width: 100%;
+      max-width: 800px;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    nav a {
+      color: #d0d7de;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: #55ff55; }
+    main {
+      max-width: 700px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 25px;
+      margin: auto 0;
+    }
+    .logo {
+      max-width: 90%;
+      width: 480px;
+      height: auto;
+      filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.7));
+    }
+    p { color: #adbac7; font-size: 1.1rem; line-height: 1.5; }
+    .btn-jouer {
+      display: inline-block;
+      background-color: #3c8527;
+      color: #ffffff;
+      font-size: 1.4rem;
+      font-weight: bold;
+      text-decoration: none;
+      padding: 16px 45px;
+      border-radius: 8px;
+      border-bottom: 5px solid #2a641c;
+      box-shadow: 0 6px 20px rgba(60, 133, 39, 0.4);
+      transition: transform 0.15s, background-color 0.15s;
+    }
+    .btn-jouer:hover {
+      background-color: #469b2e;
+      transform: translateY(-2px);
+    }
+    footer { color: #6e7681; font-size: 0.9rem; margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+  <!-- Menu de navigation (aide Google à créer les sous-liens) -->
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="jeu.html">Jouer</a>
+    <a href="reglement.html">Règlement</a>
+    <a href="infos.html">Infos &amp; Commandes</a>
+  </nav>
+
+  <!-- Contenu central avec votre logo -->
+  <main>
+    <img src="logo.png" alt="Logo Navi-Craft Realms" class="logo" />
+    <p>Bienvenue sur <strong>Navi-Craft Realms</strong>. Lancez l'aventure directement dans votre navigateur sans téléchargement.</p>
+    <a href="jeu.html" class="btn-jouer">▶ JOUER MAINTENANT</a>
+  </main>
+
+  <footer>
+    &copy; 2026 Navi-Craft Realms — Créé par Énolam3D
+  </footer>
+
+</body>
 </html>
