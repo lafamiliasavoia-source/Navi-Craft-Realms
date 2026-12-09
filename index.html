@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Navi-Craft</title>
+  <title>Navi-Craft - Jouer en ligne</title>
   <meta name="description" content="Rejoignez Navi-Craft Realms et jouez directement depuis votre navigateur." />
+  
+  <!-- Icône pour l'onglet et Google -->
   <link rel="icon" type="image/png" sizes="192x192" href="https://github.io" />
-<link rel="apple-touch-icon" href="https://github.io" />
-
+  <link rel="apple-touch-icon" href="https://github.io" />
 
   <script type="application/ld+json">
   {
@@ -54,7 +55,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 25px;
+      gap: 22px;
       margin: auto 0;
     }
     .logo {
@@ -64,6 +65,29 @@
       filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.7));
     }
     p { color: #adbac7; font-size: 1.1rem; line-height: 1.5; }
+    .badge-joueurs {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 10px 22px;
+      border-radius: 50px;
+      border: 1px solid rgba(85, 255, 85, 0.35);
+      font-size: 1rem;
+      color: #e6edf3;
+    }
+    .point-vert {
+      width: 10px;
+      height: 10px;
+      background-color: #55ff55;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #55ff55;
+      animation: clignote 1.5s infinite;
+    }
+    @keyframes clignote {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
     .btn-jouer {
       display: inline-block;
       background-color: #3c8527;
@@ -86,7 +110,6 @@
 </head>
 <body>
 
-  <!-- Menu de navigation (aide Google à créer les sous-liens) -->
   <nav>
     <a href="index.html">Accueil</a>
     <a href="jeu.html">Jouer</a>
@@ -94,16 +117,43 @@
     <a href="infos.html">Infos &amp; Commandes</a>
   </nav>
 
-  <!-- Contenu central avec votre logo -->
   <main>
     <img src="logo.png" alt="Logo Navi-Craft Realms" class="logo" />
     <p>Bienvenue sur <strong>Navi-Craft Realms</strong>. Lancez l'aventure directement dans votre navigateur sans téléchargement.</p>
+    
+    <!-- Compteur de joueurs en direct -->
+    <div class="badge-joueurs">
+      <span class="point-vert"></span>
+      <span><strong id="compteur-joueurs">0</strong> joueur(s) en ligne actuellement</span>
+    </div>
+
     <a href="jeu.html" class="btn-jouer">▶ JOUER MAINTENANT</a>
   </main>
 
   <footer>
-    &copy; 2027 Navi-Craft Realms — Créé par Énolam3D
+    &copy; 2026 Navi-Craft Realms — Créé par Énolam3D
   </footer>
+
+  <!-- Script de lecture en direct via Firebase -->
+  <script type="module">
+    import { initializeApp } from "https://gstatic.com";
+    import { getDatabase, ref, onValue } from "https://gstatic.com";
+
+    // REMPLACEZ L'URL CI-DESSOUS PAR CELLE DE VOTRE BASE FIREBASE
+    const firebaseConfig = {
+      databaseURL: "https://firebasedatabase.app"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const joueursRef = ref(db, "joueurs_en_ligne");
+
+    onValue(joueursRef, (snapshot) => {
+      const data = snapshot.val();
+      const nombre = data ? Object.keys(data).length : 0;
+      document.getElementById("compteur-joueurs").textContent = nombre;
+    });
+  </script>
 
 </body>
 </html>
