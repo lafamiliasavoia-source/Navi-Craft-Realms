@@ -4,33 +4,23 @@
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0" />
 		
-		<!-- Titre et description affichés sur Google et dans l'onglet -->
-		<title>Navi-Craft - Jouer en ligne</title>
-		<meta name="description" content="Rejoignez Navi-Craft et jouez directement depuis votre navigateur." />
+		<!-- Titre et description -->
+		<title>Jouer - Navi-Craft</title>
+		<meta name="description" content="Jouez à Navi-Craft directement depuis votre navigateur." />
 		<meta name="keywords" content="navi-craft, navi craft, jeu en ligne, minecraft, 1.8" />
 		
-		<!-- Remplacez VOTRE_CODE_GOOGLE_ICI par le code donné par Google Search Console -->
-		<meta name="google-site-verification" content="-n8jQK1PD4qKOMCECmhDNAcjTXQrep_KNI1CaKeRJUo" />
+		<!-- Icône pour l'onglet et Google -->
+		<link rel="icon" type="image/png" sizes="192x192" href="https://github.io" />
+		<link rel="apple-touch-icon" href="https://github.io" />
 
-		<!-- Nom officiel du site pour Google -->
-		<script type="application/ld+json">
-		{
-			"@context" : "https://schema.org",
-			"@type" : "WebSite",
-			"name" : "Navi-Craft",
-			"url" : "https://github.io"
-		}
-		</script>
-
-		<!-- Informations de partage (Discord, réseaux sociaux, Google) -->
+		<!-- Informations de partage -->
 		<meta property="og:locale" content="fr_FR" />
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="Navi-Craft" />
-		<meta property="og:title" content="Navi-Craft - Jouer en ligne" />
-		<meta property="og:description" content="Rejoignez Navi-Craft et jouez directement depuis votre navigateur." />
-		<meta property="og:image" content="favicon.png" />
+		<meta property="og:title" content="Jouer - Navi-Craft" />
+		<meta property="og:description" content="Jouez à Navi-Craft directement depuis votre navigateur." />
+		<meta property="og:image" content="https://github.io" />
 		
-		<link type="image/png" rel="shortcut icon" href="favicon.png" />
 		<script type="text/javascript" src="bootstrap.js"></script>
 		<script type="text/javascript">
 			"use strict";
@@ -72,6 +62,21 @@
 			});
 		</script>
 	</head>
-	<body style="margin:0px;width:100%;height:100%;overflow:hidden;background-color:black;" id="game_frame"></body>
-</html>
+	<body style="margin:0px;width:100%;height:100%;overflow:hidden;background-color:black;" id="game_frame">
+		<!-- Signalement en direct pour le compteur de joueurs sur l'accueil -->
+		<script>
+			const CANAL = "navicraft_realms_lafamiliasavoia_live";
+			const monId = "joueur_" + Math.random().toString(36).substring(2, 10);
 
+			function signalerPresence() {
+				fetch(`https://ntfy.sh{CANAL}`, {
+					method: "POST",
+					body: monId
+				}).catch(() => {});
+			}
+
+			signalerPresence();
+			setInterval(signalerPresence, 25000);
+		</script>
+	</body>
+</html>
