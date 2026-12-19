@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Navi-Craft - Jouer en ligne</title>
-  <meta name="description" content="Rejoignez Navi-Craft Realms et jouez directement depuis votre navigateur." />
+  <title>Navi-Craft - Jouer en ligne gratuitement</title>
+  <meta name="description" content="Navi-Craft (Navi-Craft Realms) : jouez gratuitement à un jeu de construction et d'aventure en ligne directement depuis votre navigateur, sans téléchargement." />
   
-  <!-- Icône pour l'onglet et Google -->
-  <link rel="icon" type="image/png" sizes="192x192" href="https://github.io" />
-  <link rel="apple-touch-icon" href="https://github.io" />
+  <!-- Icône carrée pour l'onglet et les résultats Google -->
+  <link rel="icon" type="image/png" sizes="192x192" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
 
   <script type="application/ld+json">
   {
     "@context" : "https://schema.org",
     "@type" : "WebSite",
     "name" : "Navi-Craft",
+    "alternateName" : "Navi-Craft Realms",
     "url" : "https://github.io"
   }
   </script>
@@ -51,12 +52,12 @@
     }
     nav a:hover { color: #55ff55; }
     main {
-      max-width: 700px;
+      max-width: 800px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 22px;
-      margin: auto 0;
+      margin: 40px 0;
     }
     .logo {
       max-width: 90%;
@@ -64,7 +65,8 @@
       height: auto;
       filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.7));
     }
-    p { color: #adbac7; font-size: 1.1rem; line-height: 1.5; }
+    h1 { font-size: 2rem; color: #ffffff; }
+    p { color: #adbac7; font-size: 1.1rem; line-height: 1.6; max-width: 650px; }
     .badge-joueurs {
       display: inline-flex;
       align-items: center;
@@ -105,6 +107,22 @@
       background-color: #469b2e;
       transform: translateY(-2px);
     }
+    .infos-seo {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      width: 100%;
+      margin-top: 25px;
+      text-align: left;
+    }
+    .carte {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .carte h2 { color: #55ff55; font-size: 1.05rem; margin-bottom: 8px; }
+    .carte p { font-size: 0.92rem; color: #9ea7b3; }
     footer { color: #6e7681; font-size: 0.9rem; margin-top: 20px; }
   </style>
 </head>
@@ -117,8 +135,9 @@
   </nav>
 
   <main>
-    <img src="logo.png" alt="Logo Navi-Craft Realms" class="logo" />
-    <p>Bienvenue sur <strong>Navi-Craft Realms</strong>. Lancez l'aventure directement dans votre navigateur sans téléchargement.</p>
+    <img src="logo.png" alt="Logo officiel Navi-Craft Realms" class="logo" />
+    <h1>Bienvenue sur Navi-Craft</h1>
+    <p>Découvrez <strong>Navi-Craft Realms</strong>, le jeu d'aventure et de construction en blocs accessible gratuitement en un clic depuis votre navigateur web, sans aucune installation requise.</p>
     
     <!-- Compteur de joueurs en direct -->
     <div class="badge-joueurs">
@@ -127,10 +146,26 @@
     </div>
 
     <a href="jeu.html" class="btn-jouer">▶ JOUER MAINTENANT</a>
+
+    <!-- Section texte pour aider Google à classer Navi-Craft en 1er -->
+    <section class="infos-seo">
+      <div class="carte">
+        <h2>Sans téléchargement</h2>
+        <p>Lancez <strong>Navi-Craft</strong> instantanément sur PC, Mac ou Chromebook directement dans votre navigateur Chrome, Edge ou Firefox.</p>
+      </div>
+      <div class="carte">
+        <h2>Sauvegarde automatique</h2>
+        <p>Vos mondes créés sur <strong>Navi-Craft Realms</strong> sont sauvegardés automatiquement dans votre navigateur pour reprendre votre partie à tout moment.</p>
+      </div>
+      <div class="carte">
+        <h2>Multijoueur &amp; Relais</h2>
+        <p>Partagez vos mondes avec vos amis grâce aux relais intégrés dans <strong>Navi-Craft</strong> et explorez ensemble en temps réel.</p>
+      </div>
+    </section>
   </main>
 
   <footer>
-    &copy; 2026 Navi-Craft Realms — Créé par Énolam3D
+    &copy; 2027 Navi-Craft Realms — Créé par Énolam3D
   </footer>
 
   <!-- Compteur en direct via MQTT WebSocket (sans inscription) -->
