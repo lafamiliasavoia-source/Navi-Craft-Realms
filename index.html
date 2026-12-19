@@ -113,6 +113,7 @@
   <nav>
     <a href="index.html">Accueil</a>
     <a href="jeu.html">Jouer</a>
+    <a href="reglement.html">Règlement</a>
     <a href="infos.html">Infos &amp; Commandes</a>
   </nav>
 
@@ -130,49 +131,31 @@
   </main>
 
   <footer>
-    &copy; 2027 Navi-Craft Realms — Créé par Énolam3D
+    &copy; 2026 Navi-Craft Realms — Créé par Énolam3D
   </footer>
 
-  <!-- Compteur en direct sans inscription -->
+  <!-- Compteur en direct via MQTT WebSocket (sans inscription) -->
+  <script src="https://unpkg.com"></script>
   <script>
-    const CANAL = "navicraft_realms_lafamiliasavoia_live";
-    const actifs = new Map();
+    const client = mqtt.connect("wss://broker.emqx.io:8084/mqtt");
+    const topicPrefix = "navicraft_realms/lafamiliasavoia/joueurs/";
+    const joueursActifs = new Set();
 
-    function majAffichage() {
-      const maintenant = Date.now();
-      for (const [id, temps] of actifs.entries()) {
-        if (maintenant - temps > 45000) actifs.delete(id);
+    client.on("connect", () => {
+      client.subscribe(topicPrefix + "+");
+    });
+
+    client.on("message", (topic, message) => {
+      const idJoueur = topic.replace(topicPrefix, "");
+      const statut = message.toString();
+
+      if (statut === "1") {
+        joueursActifs.add(idJoueur);
+      } else {
+        joueursActifs.delete(idJoueur);
       }
-      document.getElementById("compteur-joueurs").textContent = actifs.size;
-    }
-
-    // Récupère les joueurs présents sur les 45 dernières secondes
-    fetch(`https://ntfy.sh{CANAL}/json?poll=1&since=45s`)
-      .then(r => r.text())
-      .then(txt => {
-        txt.trim().split("\n").forEach(ligne => {
-          if (!ligne) return;
-          try {
-            const msg = JSON.parse(ligne);
-            if (msg.message) actifs.set(msg.message, msg.time * 1000);
-          } catch (e) {}
-        });
-        majAffichage();
-      });
-
-    // Écoute les nouveaux joueurs en direct
-    const flux = new EventSource(`https://ntfy.sh{CANAL}/sse`);
-    flux.onmessage = (e) => {
-      try {
-        const msg = JSON.parse(e.data);
-        if (msg.message) {
-          actifs.set(msg.message, Date.now());
-          majAffichage();
-        }
-      } catch (err) {}
-    };
-
-    setInterval(majAffichage, 5000);
+      document.getElementById("compteur-joueurs").textContent = joueursActifs.size;
+    });
   </script>
 
 </body>
