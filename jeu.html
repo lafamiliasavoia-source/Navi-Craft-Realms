@@ -63,20 +63,28 @@
 		</script>
 	</head>
 	<body style="margin:0px;width:100%;height:100%;overflow:hidden;background-color:black;" id="game_frame">
-		<!-- Signalement en direct pour le compteur de joueurs sur l'accueil -->
+		<!-- Signalement en direct via MQTT WebSocket (sans inscription) -->
+		<script src="https://unpkg.com"></script>
 		<script>
-			const CANAL = "navicraft_realms_lafamiliasavoia_live";
-			const monId = "joueur_" + Math.random().toString(36).substring(2, 10);
+			const monId = "j_" + Math.random().toString(36).substring(2, 10);
+			const monTopic = "navicraft_realms/lafamiliasavoia/joueurs/" + monId;
 
-			function signalerPresence() {
-				fetch(`https://ntfy.sh{CANAL}`, {
-					method: "POST",
-					body: monId
-				}).catch(() => {});
-			}
+			const client = mqtt.connect("wss://broker.emqx.io:8084/mqtt", {
+				will: {
+					topic: monTopic,
+					payload: "",
+					qos: 0,
+					retain: true
+				}
+			});
 
-			signalerPresence();
-			setInterval(signalerPresence, 25000);
+			client.on("connect", () => {
+				client.publish(monTopic, "1", { retain: true });
+			});
+
+			window.addEventListener("beforeunload", () => {
+				client.publish(monTopic, "", { retain: true });
+			});
 		</script>
 	</body>
 </html>
